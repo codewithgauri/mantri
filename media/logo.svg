@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#2a2f5c"/>
+      <stop offset="1" stop-color="#141830"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.58" r="0.5">
+      <stop offset="0" stop-color="#d97757" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#d97757" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="tile"><rect width="128" height="128" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="128" height="128" fill="url(#bg)"/>
+    <circle cx="64" cy="70" r="58" fill="url(#glow)"/>
+    <g fill="#f2c14e" opacity="0.9" shape-rendering="crispEdges"><rect x="15" y="17" width="2" height="6"/><rect x="13" y="19" width="6" height="2"/></g>
+    <g fill="#ffffff" opacity="0.7" shape-rendering="crispEdges"><rect x="107.2" y="13.6" width="1.6" height="4.800000000000001"/><rect x="105.6" y="15.2" width="4.800000000000001" height="1.6"/></g>
+    <g fill="#39c5cf" opacity="0.8" shape-rendering="crispEdges"><rect x="97.4" y="32.2" width="1.2" height="3.5999999999999996"/><rect x="96.2" y="33.4" width="3.5999999999999996" height="1.2"/></g>
+    <g fill="#ffffff" opacity="0.5" shape-rendering="crispEdges"><rect x="25.4" y="40.2" width="1.2" height="3.5999999999999996"/><rect x="24.2" y="41.4" width="3.5999999999999996" height="1.2"/></g>
+    <rect x="0" y="95" width="128" height="33" fill="#0e1224" opacity="0.55"/>
+    <rect x="0" y="95" width="128" height="1.6" fill="#d97757" opacity="0.55"/>
+    <ellipse cx="64" cy="96" rx="44" ry="2.6" fill="#000" opacity="0.35"/>
+    <g transform="translate(5 64) scale(3.2)" shape-rendering="crispEdges">
+    
+    <path d="M2 0H10V2H12V4H10V8H9V5H8V8H7V5H5V8H4V5H3V8H2V4H0V2H2Z" fill="#3e7bfa" stroke="#0e1224" stroke-width="0.35" stroke-linejoin="miter"/>
+    
+    <rect x="3.5" y="1.5" width="1" height="1.2" fill="#111"/>
+    <rect x="7.5" y="1.5" width="1" height="1.2" fill="#111"/>
+    <rect x="3" y="-1.6" width="6" height="0.6" fill="#2f9e44"/><rect x="2.2" y="-1.1" width="7.6" height="1.2" fill="#2f9e44"/><rect x="2.2" y="-0.6" width="7.6" height="0.25" fill="#f4f1e8"/><rect x="2" y="0" width="8" height="0.5" fill="#237a35"/><rect x="5.4" y="-2.4" width="1.2" height="0.9" fill="#f4f1e8"/><rect x="10.3" y="1.5" width="2.2" height="1.6" fill="#444"/><rect x="10.5" y="1.7" width="1.8" height="1.2" fill="#6fb3ff"/><rect x="10" y="3.1" width="2.8" height="0.35" fill="#888"/>
+  </g>
+    <g transform="translate(123 0) scale(-1 1)"><g transform="translate(0 66) scale(3.2)" shape-rendering="crispEdges">
+    
+    <path d="M2 0H10V2H12V4H10V8H9V5H8V8H7V5H5V8H4V5H3V8H2V4H0V2H2Z" fill="#3fb950" stroke="#0e1224" stroke-width="0.35" stroke-linejoin="miter"/>
+    
+    <rect x="3.5" y="1.5" width="1" height="1.2" fill="#111"/>
+    <rect x="7.5" y="1.5" width="1" height="1.2" fill="#111"/>
+    <rect x="2.4" y="-0.6" width="7.2" height="0.4" fill="#333"/><rect x="1.6" y="-0.4" width="0.8" height="1.2" fill="#333"/><rect x="9.6" y="-0.4" width="0.8" height="1.2" fill="#333"/><rect x="1.2" y="0.6" width="1" height="1.6" fill="#e5484d"/><rect x="9.8" y="0.6" width="1" height="1.6" fill="#e5484d"/><line x1="10.3" y1="2.2" x2="8.6" y2="3.3" stroke="#333" stroke-width="0.25"/><rect x="8" y="3.1" width="0.7" height="0.5" fill="#111"/>
+  </g></g>
+    <g transform="translate(31.6 51.5) scale(5.4)" shape-rendering="crispEdges">
+    
+    <path d="M2 0H10V2H12V4H10V8H9V5H8V8H7V5H5V8H4V5H3V8H2V4H0V2H2Z" fill="#d97757" stroke="#0e1224" stroke-width="0.35" stroke-linejoin="miter"/>
+    
+    <rect x="3.5" y="1.5" width="1" height="1.2" fill="#111"/>
+    <rect x="7.5" y="1.5" width="1" height="1.2" fill="#111"/>
+    <rect x="0.6" y="-0.7" width="10.8" height="0.7" fill="#7a5230"/><rect x="3" y="-2.4" width="6" height="1.8" fill="#a8804f"/><rect x="5.4" y="-2.4" width="1.2" height="0.5" fill="#8a6538"/><rect x="3" y="-1" width="6" height="0.35" fill="#3d2814"/><rect x="3" y="0.75" width="0.9" height="0.4" fill="#111"/><rect x="3.9" y="1.05" width="0.9" height="0.4" fill="#111"/><rect x="7.2" y="1.05" width="0.9" height="0.4" fill="#111"/><rect x="8.1" y="0.75" width="0.9" height="0.4" fill="#111"/><rect x="4.4" y="3" width="3.2" height="0.45" fill="#5b3b20"/><rect x="7" y="3.35" width="4.4" height="0.55" fill="#6b4226"/><rect x="9.6" y="3.35" width="0.4" height="0.55" fill="#c0392b"/><rect x="11.4" y="3.35" width="0.5" height="0.55" fill="#ff6a3d"/><rect x="12.2" y="2.4" width="0.5" height="0.5" fill="#bbb" opacity="0.8"/><rect x="12.8" y="1.5" width="0.6" height="0.6" fill="#bbb" opacity="0.6"/><rect x="12.4" y="0.5" width="0.5" height="0.5" fill="#bbb" opacity="0.45"/><rect x="13" y="-0.4" width="0.45" height="0.45" fill="#bbb" opacity="0.3"/><polygon points="3.40,3.45 3.57,3.86 4.02,3.90 3.68,4.19 3.78,4.63 3.40,4.39 3.02,4.63 3.12,4.19 2.78,3.90 3.23,3.86" fill="#f2c14e"/>
+  </g>
+  </g>
+</svg>

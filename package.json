@@ -1,0 +1,80 @@
+{
+  "name": "claude-team",
+  "displayName": "Claude Team",
+  "description": "The only multi-agent workflow you need, and it works the way you do. Build a Claude Code team per workspace, give each folder an owner, and run them from one board.",
+  "version": "0.12.0",
+  "publisher": "gauravcodes",
+  "author": "Gaurav",
+  "icon": "media/logo.png",
+  "categories": ["AI", "Other"],
+  "keywords": ["claude", "claude code", "agents", "multi-agent", "subagents", "team", "anthropic", "ai", "workflow"],
+  "galleryBanner": { "color": "#1f1f1f", "theme": "dark" },
+  "repository": { "type": "git", "url": "https://github.com/codewithgauri/claude-team.git" },
+  "homepage": "https://github.com/codewithgauri/claude-team#readme",
+  "bugs": { "url": "https://github.com/codewithgauri/claude-team/issues" },
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./extension.js",
+  "scripts": {
+    "package": "npx --yes @vscode/vsce@3.2.1 package --skip-license"
+  },
+  "contributes": {
+    "configuration": {
+      "title": "Claude Team",
+      "properties": {
+        "claudeTeam.workspaces": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Absolute paths of the workspaces to show. Empty means the folders open in this window."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "claudeTeam", "title": "Claude Team", "icon": "media/team.svg" }
+      ]
+    },
+    "views": {
+      "claudeTeam": [
+        { "id": "claudeTeam.tree", "name": "Workspaces" }
+      ]
+    },
+    "commands": [
+      { "command": "claudeTeam.refresh", "title": "Refresh", "category": "Claude Team", "icon": "$(refresh)" },
+      { "command": "claudeTeam.addWorkspace", "title": "Add Workspace…", "category": "Claude Team", "icon": "$(add)" },
+      { "command": "claudeTeam.removeWorkspace", "title": "Remove Workspace", "category": "Claude Team" },
+      { "command": "claudeTeam.showBoard", "title": "Show Team Board", "category": "Claude Team", "icon": "$(preview)" },
+      { "command": "claudeTeam.openWindow", "title": "Open in New Window", "category": "Claude Team", "icon": "$(empty-window)" },
+      { "command": "claudeTeam.startClaude", "title": "Start Claude Here", "category": "Claude Team", "icon": "$(terminal)" },
+      { "command": "claudeTeam.startAgent", "title": "Talk to This Agent", "category": "Claude Team", "icon": "$(play)" },
+      { "command": "claudeTeam.newAgent", "title": "New Agent…", "category": "Claude Team", "icon": "$(person-add)" },
+      { "command": "claudeTeam.setupTeam", "title": "Set Up Team…", "category": "Claude Team", "icon": "$(wand)" },
+      { "command": "claudeTeam.setupClaudeMd", "title": "Set Up CLAUDE.md…", "category": "Claude Team", "icon": "$(sparkle)" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "claudeTeam.addWorkspace", "when": "view == claudeTeam.tree", "group": "navigation@1" },
+        { "command": "claudeTeam.refresh", "when": "view == claudeTeam.tree", "group": "navigation@2" }
+      ],
+      "view/item/context": [
+        { "command": "claudeTeam.showBoard", "when": "view == claudeTeam.tree && viewItem == workspace", "group": "inline@1" },
+        { "command": "claudeTeam.startClaude", "when": "view == claudeTeam.tree && viewItem =~ /^(workspace|folder)$/", "group": "inline@2" },
+        { "command": "claudeTeam.openWindow", "when": "view == claudeTeam.tree && viewItem =~ /^(workspace|folder)$/", "group": "inline@3" },
+        { "command": "claudeTeam.startAgent", "when": "view == claudeTeam.tree && viewItem == agent", "group": "inline" },
+        { "command": "claudeTeam.setupTeam", "when": "view == claudeTeam.tree && viewItem == team", "group": "inline@1" },
+        { "command": "claudeTeam.newAgent", "when": "view == claudeTeam.tree && viewItem == team", "group": "inline@2" },
+        { "command": "claudeTeam.setupClaudeMd", "when": "view == claudeTeam.tree && viewItem == claudeMd", "group": "inline" },
+        { "command": "claudeTeam.removeWorkspace", "when": "view == claudeTeam.tree && viewItem == workspace", "group": "z_manage" }
+      ],
+      "commandPalette": [
+        { "command": "claudeTeam.removeWorkspace", "when": "false" },
+        { "command": "claudeTeam.openWindow", "when": "false" },
+        { "command": "claudeTeam.startClaude", "when": "false" },
+        { "command": "claudeTeam.startAgent", "when": "false" }
+      ]
+    }
+  }
+}
