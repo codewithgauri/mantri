@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const vscode = require('vscode');
 const { scanWorkspace } = require('./scan');
-const { COLORS, ORIGINAL_AVATARS } = require('./critter');
+const { COLORS, ORIGINAL_AVATARS, AVATAR_NAMES } = require('./critter');
 
 function agentTemplate({ name, nickname, avatar, color, description, team, folders }) {
   return [
@@ -45,9 +45,15 @@ async function createAgent(root) {
   });
   if (nickname === undefined) return null;
 
+  const separator = (label) => ({ label, kind: vscode.QuickPickItemKind.Separator });
   const avatar = await vscode.window.showQuickPick(
-    Object.entries(ORIGINAL_AVATARS).map(([label, description]) => ({ label, description })),
-    { title: 'New agent: avatar' },
+    [
+      separator('Classic'),
+      ...Object.entries(ORIGINAL_AVATARS).map(([label, description]) => ({ label, description })),
+      separator('Characters'),
+      ...AVATAR_NAMES.filter((label) => !ORIGINAL_AVATARS[label]).map((label) => ({ label })),
+    ],
+    { title: 'New agent: avatar (change it later by clicking the avatar on the team board)' },
   );
   if (!avatar) return null;
 

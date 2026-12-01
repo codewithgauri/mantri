@@ -3,6 +3,7 @@ const vscode = require('vscode');
 const { scanWorkspace, projectDirFor } = require('./scan');
 const { startClaude } = require('./terminal');
 const { critter, critterSvg } = require('./critter');
+const { lookDialog, lookCss, LOOK_SCRIPT, avatarButton, isValidLook } = require('./lookPicker');
 const { escapeHtml } = require('./html');
 const { usageByAgent } = require('./usage');
 const { activeAgents } = require('./activity');
@@ -27,11 +28,12 @@ let boardAgents = [];
 
 function chartNode(agent, centerX, top, scale) {
   const labelY = top + 8 * scale + 22;
-  return `<a href="#card-${escapeHtml(agent.name)}" data-agent="${escapeHtml(agent.name)}">
+  return `<g class="node" data-agent="${escapeHtml(agent.name)}" data-action="startAgent" data-name="${escapeHtml(agent.name)}" role="button" tabindex="0" aria-label="Talk to ${escapeHtml(agent.nickname)}">
+      <title>Talk to ${escapeHtml(agent.nickname)}${agent.remote ? ' (phone)' : ''}</title>
       <g class="dancer">${critter({ color: agent.color, isLead: agent.isLead, avatar: agent.avatar, x: centerX - 6 * scale, y: top, scale })}</g>
       <text x="${centerX}" y="${labelY}" class="nick">${escapeHtml(agent.nickname)}</text>
       <text x="${centerX}" y="${labelY + 18}" class="role">${escapeHtml(agent.name)}</text>
-    </a>`;
+    </g>`;
 }
 
 function orgChart(ws) {
@@ -92,7 +94,7 @@ function agentCard(ws, agent, usage) {
   return `
     <article class="card${agent.isLead ? ' lead' : ''}" id="card-${escapeHtml(agent.name)}" data-agent="${escapeHtml(agent.name)}">
       <header>
-        ${critterSvg(agent)}
+        ${avatarButton(agent, critterSvg(agent))}
         <div class="who">
           <h2>${escapeHtml(agent.nickname)}</h2>
           <div class="id">${escapeHtml(agent.name)}</div>
@@ -148,7 +150,9 @@ function renderHtml(ws, usage) {
   .chart text { text-anchor: middle; fill: var(--vscode-foreground); }
   .chart .nick { font-size: 17px; font-weight: 600; }
   .chart .role { font-size: 12px; fill: var(--vscode-descriptionForeground); }
-  .chart a:hover .nick { text-decoration: underline; }
+  .chart .node { cursor: pointer; outline: none; }
+  .chart .node:hover .nick, .chart .node:focus-visible .nick { text-decoration: underline; }
+  .chart .node:hover .dancer, .chart .node:focus-visible .dancer { filter: brightness(1.15) drop-shadow(0 0 4px var(--vscode-focusBorder)); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
   .card { border: 1px solid var(--vscode-panel-border); border-radius: 6px; padding: 14px; display: flex; flex-direction: column; background: var(--vscode-sideBar-background); scroll-margin-top: 16px; }
   .card:target { outline: 2px solid var(--vscode-focusBorder); }
@@ -199,6 +203,7 @@ function renderHtml(ws, usage) {
     75% { transform: translateY(0) scaleX(-1); }
   }
   @media (prefers-reduced-motion: reduce) { .working .dancer { animation: none; } }
+  ${lookCss()}
 </style>
 </head>
 <body>
@@ -208,6 +213,7 @@ function renderHtml(ws, usage) {
       <div class="meta">${summary(ws)}</div>
     </div>
     <div>
+      <button data-action="newAgent">+ New agent</button>
       ${ws.claudeMd ? '<button data-action="openClaudeMd">Open CLAUDE.md</button>' : ''}
       <button class="primary" data-action="startLead">${ws.lead ? `Talk to ${escapeHtml(ws.lead.nickname)} (lead)${ws.lead.remote ? ' · phone' : ''}` : 'Start lead session'}</button>
     </div>
@@ -216,11 +222,20 @@ function renderHtml(ws, usage) {
   <div class="grid">${ws.agents.map((agent) => agentCard(ws, agent, usage)).join('') || '<p>No agents in .claude/agents yet.</p>'}</div>
   ${unownedSection(ws)}
   ${usageSection(ws, usage)}
+  ${lookDialog()}
 <script nonce="${nonce}">
   const vscode = acquireVsCodeApi();
+  ${LOOK_SCRIPT}
   document.addEventListener('click', (event) => {
-    const button = event.target.closest('button[data-action]');
+    const button = event.target.closest('button[data-action], .node[data-action]');
     if (button) vscode.postMessage({ action: button.dataset.action, name: button.dataset.name });
+  });
+  document.addEventListener('keydown', (event) => {
+    const node = event.target.closest('.node[data-action]');
+    if (node && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      vscode.postMessage({ action: node.dataset.action, name: node.dataset.name });
+    }
   });
   document.addEventListener('change', (event) => {
     const select = event.target.closest('select[data-setting]');
@@ -238,7 +253,7 @@ function renderHtml(ws, usage) {
 </html>`;
 }
 
-function handleMessage({ action, name, setting, value }) {
+function handleMessage({ action, name, setting, value, avatar, color }) {
   const ws = scanWorkspace(boardRoot);
   const agent = ws.agents.find((a) => a.name === name);
   if (action === 'openAgent' && agent) vscode.commands.executeCommand('vscode.open', vscode.Uri.file(agent.file));
@@ -247,6 +262,19 @@ function handleMessage({ action, name, setting, value }) {
   if (action === 'startLead') startClaude({ cwd: ws.root, agent: ws.lead?.name, remoteName: ws.lead?.remote ? ws.lead.nickname : undefined });
   if (action === 'refresh') refreshBoard();
   if (action === 'setSetting' && agent) updateSetting(agent, setting, value);
+  if (action === 'setLook' && agent) updateLook(agent, avatar, color);
+  if (action === 'newAgent') vscode.commands.executeCommand('claudeTeam.newAgent', { data: { root: ws.root } });
+}
+
+function updateLook(agent, avatar, color) {
+  if (!isValidLook(avatar, color)) return;
+  try {
+    setFrontmatterField(agent.file, 'avatar', avatar);
+    setFrontmatterField(agent.file, 'color', color);
+    refreshBoard();
+  } catch (error) {
+    vscode.window.showErrorMessage(`Couldn't update ${agent.nickname}'s look: ${error.message}`);
+  }
 }
 
 function updateSetting(agent, setting, value) {

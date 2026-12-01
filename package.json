@@ -2,7 +2,7 @@
   "name": "claude-team",
   "displayName": "Claude Team",
   "description": "The only multi-agent workflow you need, and it works the way you do. Build a Claude Code team per workspace, give each folder an owner, and run them from one board.",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "publisher": "gauravcodes",
   "author": "Gaurav",
   "icon": "media/logo.png",

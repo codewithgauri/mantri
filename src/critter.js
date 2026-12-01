@@ -347,9 +347,9 @@ const ORIGINAL_AVATARS = {
 };
 
 // Pixel creature on a 12x8 grid, with room above for hats and to the right for props.
-function critter({ color, isLead = false, avatar, x = 0, y = 0, scale = 1, outline = true }) {
+function critter({ color, isLead = false, avatar, x = 0, y = 0, scale = 1, outline = true, bodyFill }) {
   const look = AVATARS[avatar];
-  const fill = look?.fill || COLORS[color] || DEFAULT_COLOR;
+  const fill = look?.fill || bodyFill || COLORS[color] || DEFAULT_COLOR;
   const stroke = outline ? ' stroke="var(--vscode-foreground)" stroke-width="0.35" stroke-linejoin="miter"' : '';
   return `<g transform="translate(${x} ${y}) scale(${scale})" shape-rendering="crispEdges">
     ${isLead && !look?.hidesCrown ? `<path d="${CROWN}" fill="#f2c14e"${stroke}/>` : ''}
@@ -365,6 +365,13 @@ function critterSvg(agent, size = 44) {
   return `<svg class="avatar" width="${size}" height="${Math.round(size * 0.79)}" viewBox="${VIEWBOX}" aria-hidden="true"><g class="dancer">${critter({ color: agent.color, isLead: agent.isLead, avatar: agent.avatar, outline: false })}</g></svg>`;
 }
 
+// Look picker preview: the body takes its colour from the CSS `color` of the surrounding element.
+function previewSvg(avatar, size = 56) {
+  return `<svg width="${size}" height="${Math.round(size * 0.79)}" viewBox="${VIEWBOX}" aria-hidden="true">${critter({ avatar, outline: false, bodyFill: 'currentColor' })}</svg>`;
+}
+
+const AVATAR_NAMES = Object.keys(AVATARS);
+
 const THEME_COLORS = {
   red: 'charts.red',
   blue: 'charts.blue',
@@ -376,4 +383,4 @@ const THEME_COLORS = {
   cyan: 'terminal.ansiCyan',
 };
 
-module.exports = { critter, critterSvg, THEME_COLORS, COLORS, ORIGINAL_AVATARS };
+module.exports = { critter, critterSvg, previewSvg, THEME_COLORS, COLORS, ORIGINAL_AVATARS, AVATAR_NAMES };

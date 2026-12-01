@@ -28,7 +28,7 @@ Already have agents in `.claude/agents/`? They show up straight away.
 
 ### Every agent at a glance
 
-Each card shows who the agent is, what it owns, how much it has used, and its model and effort. **Talk to …** opens a terminal with that agent; the file icon opens its definition.
+Click any character in the team chart to jump into that agent's session: it starts one, or brings back the one that's already open. Each card shows who the agent is, what it owns, how much it has used, and its model and effort. **Talk to …** does the same as clicking the character; the file icon opens the agent's definition.
 
 ![Agent cards with usage, model and effort dropdowns, home folders and Talk buttons](media/screenshots/cards.png)
 
@@ -37,6 +37,49 @@ Each card shows who the agent is, what it owns, how much it has used, and its mo
 Sessions you start as an agent count for that agent, and so do the teammates your lead delegates to. Plain sessions go under "Everything else".
 
 ![Token usage table: sessions, input, cache read, output, total and last used for each agent](media/screenshots/usage.png)
+
+### Give everyone a look
+
+Click any avatar on a card to pick a new look and colour. Choose from ten classic looks or the character set, see every option in the colour you picked, and press **Save**. **+ New agent** at the top of the board creates a new teammate.
+
+![Look picker: colour swatches above a grid of classic and character avatars, with the wizard look selected in purple](media/screenshots/look-picker.png)
+
+## Control your team from your phone
+
+Give your lead a job from the sofa, check status on the train, and get a push when the work is done. This uses Claude Code's Remote Control, so there's nothing extra to install on your computer.
+
+**You need:** the Claude app on your phone, signed in to the same Claude account as Claude Code, and Remote Control enabled for that account. On a Team or Enterprise plan an admin may need to turn it on.
+
+**1. Choose who answers the phone.** Add `remote: true` to an agent's frontmatter. The lead and a read-only reporter are good picks:
+
+```md
+---
+name: lead
+nickname: Hopper
+role: lead
+remote: true
+---
+```
+
+Those agents get a **· phone** tag on their **Talk to** button.
+
+**2. Start the session on your computer.** Click **Talk to Hopper · phone** on the board. The terminal runs:
+
+```sh
+claude --agent lead --remote-control 'Hopper'
+```
+
+On macOS it's wrapped in `caffeinate -i`, so the computer doesn't fall asleep while the session is open. The first time in a new folder, Claude Code asks whether you trust it: say yes, or the agent can't use the folder's settings.
+
+**3. Pick it up on your phone.** Open the Claude app and go to Code. The session is listed under the agent's nickname, here **Hopper**. Type to it like you would at the terminal; permission requests show up on the phone for you to approve.
+
+**4. Switch between agents.** Each phone session is one agent. Start one session per agent you want to reach, then tap between **Hopper**, **Nancy** and the rest in the app. To steer the whole team from one chat, talk to the lead: it hands each part to the right teammate and sends you one push notification when everything is done or it needs a decision.
+
+**Handy extras**
+
+- Regular updates: in a reporter session, type `/loop 2h status report`. It reports every two hours and pushes anything that needs you.
+- Already started a session without `· phone`? Type `/remote-control` in it to connect it to the app.
+- Keep the computer on and the terminal open. Closing a laptop lid still puts it to sleep, unless it's plugged in with an external display.
 
 ## How ownership works
 
@@ -55,7 +98,7 @@ Optional frontmatter the extension reads:
 | Field | Example | What it does |
 |---|---|---|
 | `nickname` | `Hopper` | Name shown in the sidebar and on the board |
-| `avatar` | `captain` | Look on the board (see below) |
+| `avatar` | `captain` | Look on the board; click the avatar on the board to change it |
 | `color` | `orange` | `red`, `blue`, `green`, `yellow`, `purple`, `orange`, `pink` or `cyan`; Claude Code uses it too |
 | `role` | `lead` | Marks the lead: drawn on top, started by the lead button |
 | `remote` | `true` | **Talk to** starts the agent with Remote Control, so it shows up in the Claude app |
@@ -70,6 +113,7 @@ The lead has no home folders. It reads the other agent files, splits a task by o
 
 | Where | What |
 |---|---|
+| Team board | Click an avatar to change its look; **+ New agent**; model and effort dropdowns; **Talk to …** |
 | Workspace row | Show the team board, start Claude here, open in a new window |
 | Agent row | Talk to this agent (`claude --agent <name>` in the workspace root); click to open its file |
 | Team row | **Set Up Team…** builds a team with Claude; **New Agent…** creates one agent from a template |

@@ -23,12 +23,21 @@ function startClaude({ cwd, agent, remoteName, prompt }) {
     vscode.window.showErrorMessage(`Session name "${remoteName}" has characters that can't be passed to the CLI.`);
     return;
   }
-  const terminal = vscode.window.createTerminal({
-    name: `Claude · ${agent || path.basename(cwd)}`,
-    cwd,
-  });
+  const name = `Claude · ${agent || path.basename(cwd)}`;
+  const open = agent && !prompt && findOpenTerminal(name, cwd);
+  if (open) {
+    open.show();
+    return;
+  }
+  const terminal = vscode.window.createTerminal({ name, cwd });
   terminal.show();
   terminal.sendText(claudeCommand({ agent, remoteName, prompt }));
+}
+
+// An agent's session is reused while its terminal is still open, so clicking it again just brings it back.
+function findOpenTerminal(name, cwd) {
+  return vscode.window.terminals.find((terminal) =>
+    terminal.name === name && !terminal.exitStatus && String(terminal.creationOptions?.cwd) === cwd);
 }
 
 module.exports = { startClaude };
