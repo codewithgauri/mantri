@@ -5,7 +5,7 @@ description: Sets up a team of Claude Code subagents for this workspace. Looks a
 
 # Set up a Claude team
 
-Help the user create a team of subagents for this workspace. Each agent is one file in `.claude/agents/` at the workspace root (the folder this session started in). The Claude Team VS Code extension reads the same files to draw the team, so follow the format below exactly.
+Help the user create a team of subagents for this workspace. Each agent is one file in `.claude/agents/` at the workspace root (the folder this session started in). The Mantri VS Code extension reads the same files to draw the team, so follow the format below exactly.
 
 ## 1. Look at the workspace
 

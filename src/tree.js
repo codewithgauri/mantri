@@ -107,7 +107,7 @@ function claudeMdNode(ws) {
     description: 'missing, click to set up',
     data,
   });
-  item.command = { command: 'claudeTeam.setupClaudeMd', title: 'Set Up CLAUDE.md', arguments: [item] };
+  item.command = { command: 'mantri.setupClaudeMd', title: 'Set Up CLAUDE.md', arguments: [item] };
   return item;
 }
 

@@ -1,12 +1,14 @@
-# Claude Team
+# Mantri for Claude Code
 
 **The only multi-agent workflow you need, and it works the way you do.**
 
+*Mantri* (मंत्री) is the trusted advisor at the king's side who plans the campaign and directs the troops. In Mantri, that's your lead agent: you give it the mission, it rallies the team.
+
 Turn Claude Code into a real team. Give every folder in your workspace an owner, put a lead in charge, and run the whole crew from one board inside VS Code. You pick the names, the faces, the models and the rules.
 
-![A Claude Team board: the lead Hopper at the top, seven teammates below, three of them dancing because they are working](media/screenshots/hero.gif)
+![A Mantri board: the lead Hopper at the top, seven teammates below, three of them dancing because they are working](media/screenshots/hero.gif)
 
-## Why Claude Team
+## Why Mantri
 
 - **Your team, your rules.** Every agent is a plain `.claude/agents/*.md` file that Claude Code already understands. Choose who owns which folder, what they're called, how they look, and which model and effort they run on. Name them after your favourite show if you like.
 - **One lead that delegates.** Talk to the lead. It splits the task by folder owner, runs the independent parts in parallel and reports back teammate by teammate.
@@ -19,7 +21,7 @@ Turn Claude Code into a real team. Give every folder in your workspace an owner,
 ## Get started in three steps
 
 1. Install the [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) CLI and sign in.
-2. Open your workspace, click the **Claude Team** icon in the activity bar, then **Set Up Team…** on the Team row. Claude looks at your folders, proposes a team and writes the agent files once you confirm.
+2. Open your workspace, click the **Mantri** icon in the activity bar, then **Set Up Team…** on the Team row. Claude looks at your folders, proposes a team and writes the agent files once you confirm.
 3. Click the board icon on your workspace and press **Talk to *your lead***.
 
 Already have agents in `.claude/agents/`? They show up straight away.
@@ -118,7 +120,7 @@ The lead has no home folders. It reads the other agent files, splits a task by o
 | Agent row | Talk to this agent (`claude --agent <name>` in the workspace root); click to open its file |
 | Team row | **Set Up Team…** builds a team with Claude; **New Agent…** creates one agent from a template |
 | CLAUDE.md row | **Set Up CLAUDE.md…** writes or updates the workspace CLAUDE.md with Claude |
-| Sidebar title | **Add Workspace…** adds another workspace root to the `claudeTeam.workspaces` setting |
+| Sidebar title | **Add Workspace…** adds another workspace root to the `mantri.workspaces` setting |
 
 ## Privacy
 
@@ -130,9 +132,11 @@ Everything stays on your machine. The extension reads your agent files, CLAUDE.m
 - The Claude Code CLI (`claude`) on your PATH
 - Remote Control features need Remote Control enabled for your Claude account
 
+Mantri is an independent project. It is not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.
+
 ## Set up a team
 
-**Set Up Team…** (Team row, or `Claude Team: Set Up Team…` in the command palette) copies the setup skill to `<workspace>/.claude/skills/setup-team/SKILL.md`, asking first if one is already there, and opens a terminal in the workspace root running `claude "/setup-team"`.
+**Set Up Team…** (Team row, or `Mantri: Set Up Team…` in the command palette) copies the setup skill to `<workspace>/.claude/skills/setup-team/SKILL.md`, asking first if one is already there, and opens a terminal in the workspace root running `claude "/setup-team"`.
 
 Claude looks at your top-level folders and asks which preset you want:
 
@@ -150,7 +154,7 @@ Without the extension, paste the prompt below into Claude Code in the workspace 
 ````markdown
 # Set up a Claude team
 
-Help the user create a team of subagents for this workspace. Each agent is one file in `.claude/agents/` at the workspace root (the folder this session started in). The Claude Team VS Code extension reads the same files to draw the team, so follow the format below exactly.
+Help the user create a team of subagents for this workspace. Each agent is one file in `.claude/agents/` at the workspace root (the folder this session started in). The Mantri VS Code extension reads the same files to draw the team, so follow the format below exactly.
 
 ## 1. Look at the workspace
 
@@ -298,7 +302,7 @@ For the Role-based preset, the planner uses the lead example. Give the others a 
 
 ## Set up CLAUDE.md
 
-**Set Up CLAUDE.md…** (CLAUDE.md row, or `Claude Team: Set Up CLAUDE.md…` in the command palette) copies `templates/setup-claude-md/SKILL.md` to `<workspace>/.claude/skills/setup-claude-md/SKILL.md` and opens a terminal running `claude "/setup-claude-md"`.
+**Set Up CLAUDE.md…** (CLAUDE.md row, or `Mantri: Set Up CLAUDE.md…` in the command palette) copies `templates/setup-claude-md/SKILL.md` to `<workspace>/.claude/skills/setup-claude-md/SKILL.md` and opens a terminal running `claude "/setup-claude-md"`.
 
 Claude reads the workspace on the user's machine (projects and stacks, branch names, the user's own commit subjects, existing CLAUDE.md files), asks five short questions about how they work, shows a draft and writes `CLAUDE.md` only after they confirm. Each person ends up with rules built from their own projects and answers. The extension ships no rules of its own. Run it again to update an existing CLAUDE.md.
 
@@ -308,5 +312,5 @@ Without the extension, copy that file into `.claude/skills/setup-claude-md/` and
 
 ```sh
 npm run package
-code --install-extension claude-team-0.11.0.vsix
+code --install-extension mantri-0.14.0.vsix
 ```

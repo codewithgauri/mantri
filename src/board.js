@@ -263,7 +263,7 @@ function handleMessage({ action, name, setting, value, avatar, color }) {
   if (action === 'refresh') refreshBoard();
   if (action === 'setSetting' && agent) updateSetting(agent, setting, value);
   if (action === 'setLook' && agent) updateLook(agent, avatar, color);
-  if (action === 'newAgent') vscode.commands.executeCommand('claudeTeam.newAgent', { data: { root: ws.root } });
+  if (action === 'newAgent') vscode.commands.executeCommand('mantri.newAgent', { data: { root: ws.root } });
 }
 
 function updateLook(agent, avatar, color) {
@@ -297,7 +297,7 @@ async function pushActivity() {
 function showBoard(root) {
   boardRoot = root;
   if (!panel) {
-    panel = vscode.window.createWebviewPanel('claudeTeam.board', 'Claude Team', vscode.ViewColumn.Active, {
+    panel = vscode.window.createWebviewPanel('mantri.board', 'Mantri', vscode.ViewColumn.Active, {
       enableScripts: true,
       retainContextWhenHidden: true,
     });

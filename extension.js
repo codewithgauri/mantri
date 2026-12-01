@@ -9,13 +9,13 @@ const { runSetupSkill } = require('./src/setupSkill');
 const WATCHED_FILES = '{CLAUDE.md,*/CLAUDE.md,.claude/*.json,.claude/agents/*.md}';
 
 function configuredRoots() {
-  const roots = vscode.workspace.getConfiguration('claudeTeam').get('workspaces', []);
+  const roots = vscode.workspace.getConfiguration('mantri').get('workspaces', []);
   if (roots.length) return roots;
   return (vscode.workspace.workspaceFolders || []).map((folder) => folder.uri.fsPath);
 }
 
 async function saveRoots(roots) {
-  await vscode.workspace.getConfiguration('claudeTeam').update('workspaces', roots, vscode.ConfigurationTarget.Global);
+  await vscode.workspace.getConfiguration('mantri').update('workspaces', roots, vscode.ConfigurationTarget.Global);
 }
 
 async function pickRoot(item) {
@@ -54,13 +54,13 @@ function activate(context) {
     refresh();
   };
 
-  const command = (id, handler) => vscode.commands.registerCommand(`claudeTeam.${id}`, handler);
+  const command = (id, handler) => vscode.commands.registerCommand(`mantri.${id}`, handler);
 
   context.subscriptions.push(
-    vscode.window.registerTreeDataProvider('claudeTeam.tree', tree),
+    vscode.window.registerTreeDataProvider('mantri.tree', tree),
     { dispose: () => watchers.forEach((watcher) => watcher.dispose()) },
     vscode.workspace.onDidChangeConfiguration((event) => {
-      if (event.affectsConfiguration('claudeTeam.workspaces')) resetWatchers();
+      if (event.affectsConfiguration('mantri.workspaces')) resetWatchers();
     }),
     vscode.workspace.onDidChangeWorkspaceFolders(resetWatchers),
 
